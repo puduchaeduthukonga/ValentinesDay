@@ -3,13 +3,25 @@ const yesBtn = document.getElementById("yesBtn");
 const popup = document.getElementById("videoPopup");
 const video = document.getElementById("loveVideo");
 
-noBtn.addEventListener("mouseover", () => {
-    noBtn.style.position = "absolute";
-    noBtn.style.left = Math.random() * 80 + "%";
-    noBtn.style.top = Math.random() * 70 + "%";
-});
+// For computer (mouse hover)
+noBtn.addEventListener("mouseover", moveButton);
 
+// For mobile (finger touch)
+noBtn.addEventListener("touchstart", moveButton);
+
+function moveButton() {
+    noBtn.style.position = "absolute";
+
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 120);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+// YES button opens video
 yesBtn.addEventListener("click", () => {
     popup.classList.remove("hidden");
-    video.play();   // plays without controls
+    video.play();
 });
+
